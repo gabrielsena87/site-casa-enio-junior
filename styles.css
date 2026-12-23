@@ -1527,13 +1527,96 @@ html.js-ready [data-rv].is-revealed img {
 }
 
 /* ==========================================================================
+   Outra Casa no Mesmo Condomínio (#outra-casa)
+   ========================================================================== */
+
+.other-house-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 1.75rem;
+  border-top: 1px solid var(--hairline-dark);
+  border-bottom: 1px solid var(--hairline-dark);
+  padding-block: 1.5rem;
+  margin-bottom: clamp(2rem, 3.8vw, 3rem);
+}
+
+.other-house-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.oh-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sand-light);
+}
+
+.other-house-highlight h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+.other-house-highlight p {
+  font-size: 0.88rem;
+  color: rgba(248, 246, 241, 0.78);
+  line-height: 1.5;
+}
+
+.other-house-wide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  margin-bottom: clamp(18px, 2.5vw, 30px);
+}
+
+.other-house-wide .photo-card {
+  margin: 0;
+}
+
+.other-house-grid {
+  columns: 3 240px;
+  column-gap: clamp(14px, 2vw, 24px);
+}
+
+.other-house-cta {
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--hairline-dark);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.other-house-cta-copy {
+  max-width: 54ch;
+  font-size: 0.96rem;
+  color: rgba(248, 246, 241, 0.88);
+  line-height: 1.65;
+}
+
+.other-house-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+/* ==========================================================================
    Responsividade
    ========================================================================== */
 
 @media (max-width: 1024px) {
   .signature-features,
   .rooms-breakdown,
-  .amenities-grid {
+  .amenities-grid,
+  .other-house-highlights {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1542,7 +1625,8 @@ html.js-ready [data-rv].is-revealed img {
   }
 
   .rooms-grid,
-  .gallery-grid {
+  .gallery-grid,
+  .other-house-grid {
     columns: 2 220px;
   }
 
@@ -1656,8 +1740,24 @@ html.js-ready [data-rv].is-revealed img {
 
   .signature-features,
   .rooms-breakdown,
-  .amenities-grid {
+  .amenities-grid,
+  .other-house-highlights,
+  .other-house-wide {
     grid-template-columns: 1fr;
+  }
+
+  .other-house-grid {
+    columns: 2 180px;
+  }
+
+  .other-house-cta-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .other-house-cta-actions .btn-primary {
+    width: 100%;
   }
 
   .editorial-grid {
@@ -1723,7 +1823,8 @@ html.js-ready [data-rv].is-revealed img {
   }
 
   .rooms-grid,
-  .gallery-grid {
+  .gallery-grid,
+  .other-house-grid {
     columns: 1;
   }
 }
